@@ -1,0 +1,20 @@
+<h2 class="cart-title"> Carrinho</h2>
+<div *ngIf="carrinho.length !== 0; else carrinhoVaziu">
+    <ul>
+        <li *ngFor="let cart of carrinho">
+            <img [src]="cart.imagem">
+            <p>{{ cart.descricao }}</p>
+            <p>{{ cart.preco | currency: "BRL"}}</p>
+            <label for="">
+                Quantidade
+                <input type="number" (change)="updateItem(cart)" [(ngModel)]="cart.quantidade">
+            </label>
+            <button type="button" class="remove-button" (click)="remove(cart.id)"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </li>
+    </ul>
+
+    <h2 class="cart-total">Total : {{ total() | currency: "BRL"}}</h2>
+    <button type="button" class="buy-button" (click)="comprar()">Comprar</button>
+</div>
+<ng-template #carrinhoVaziu>Carrinho Vaziu</ng-template>

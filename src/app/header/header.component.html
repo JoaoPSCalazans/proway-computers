@@ -1,0 +1,26 @@
+<header class="main-header">
+
+    <section>
+        <h1 class="main-header__title">
+            <span class="main-header__title--blue">ProWay</span><span class="main-header__title--orange">Computer</span>
+        </h1>
+    </section>
+    <div class="container-menu">
+        <nav class="main-header__menu">
+            <ul>
+                <li><a routerLink="produtos">Produto</a></li>
+                <li><a routerLink="carrinho">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Carrinho 
+                    <span class="badge-carrinho">
+                        {{carrinhoService.obtemCarrinho().length}}
+                    </span>
+                </a></li>
+                <li><a routerLink=""><i class="fa-brands fa-x-twitter"></i></a></li>
+                <li><a routerLink=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a routerLink=""><i class="fa-brands fa-facebook"></i></a></li>
+            </ul>
+        </nav>
+        <app-barra-pesquisa></app-barra-pesquisa>
+    </div>
+</header>
